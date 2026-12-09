@@ -1,557 +1,232 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stock Learners | Gautam Kumar Jha</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:'Poppins',sans-serif;
-    background:#030817;
-    color:#fff;
-    overflow-x:hidden;
-}
-
-/* HEADER */
-.header{
-    position:sticky;
-    top:0;
-    z-index:999;
-    background:#111c31;
-    border-bottom:1px solid rgba(0,255,190,.15);
-    padding:17px 25px;
-}
-
-.header-inner{
-    max-width:1100px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.brand img{
-    width:65px;
-    height:65px;
-    border-radius:50%;
-    border:2px solid #00e5a0;
-    object-fit:cover;
-}
-
-.brand-name{
-    font-family:'Playfair Display',serif;
-    font-size:21px;
-    font-weight:800;
-}
-
-.trusted{
-    border:1px solid #006d65;
-    color:#00d9ae;
-    padding:11px 18px;
-    border-radius:30px;
-    font-size:14px;
-    font-weight:700;
-    white-space:nowrap;
-}
-
-/* HERO */
-.hero{
-    background:linear-gradient(145deg,#b5e9dd 0%,#83b8ae 48%,#526f70 100%);
-    text-align:center;
-    padding:45px 20px 65px;
-}
-
-.hero-logo{
-    width:175px;
-    height:175px;
-    border-radius:50%;
-    object-fit:cover;
-    border:5px solid #00e5a0;
-    box-shadow:0 0 25px rgba(0,255,170,.5);
-    margin:0 auto 35px;
-}
-
-.promise{
-    display:inline-block;
-    background:#101a30;
-    border:1px solid #00cba4;
-    border-radius:30px;
-    padding:11px 23px;
-    color:#00e5bd;
-    font-weight:600;
-    font-size:17px;
-    margin-bottom:25px;
-}
-
-.hero h1{
-    font-size:36px;
-    line-height:1.42;
-    font-weight:800;
-    max-width:850px;
-    margin:0 auto 25px;
-    color:#fff;
-}
-
-.gradient-text{
-    background:linear-gradient(90deg,#00d69b,#00a9d9);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    font-family:'Playfair Display',serif;
-}
-
-.hero-description{
-    max-width:750px;
-    margin:0 auto;
-    color:#e0f0ec;
-    font-size:19px;
-    line-height:1.9;
-}
-
-/* TELEGRAM BUTTON */
-.join-button{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:18px;
-    max-width:680px;
-    width:100%;
-    margin:65px auto 22px;
-    padding:29px 15px;
-    border-radius:30px;
-    text-decoration:none;
-    color:#031322;
-    font-size:24px;
-    font-weight:800;
-    background:linear-gradient(100deg,#00d6a1,#00c5ed);
-    box-shadow:0 10px 30px rgba(0,225,190,.2);
-    transition:.3s;
-}
-
-.join-button:hover{
-    transform:translateY(-4px);
-    box-shadow:0 15px 35px rgba(0,225,190,.35);
-}
-
-.telegram-icon{
-    width:42px;
-    height:42px;
-    background:#031322;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-}
-
-.telegram-icon svg{
-    width:25px;
-    fill:#00d6bd;
-}
-
-.free-text{
-    color:#b6d4ce;
-    font-size:17px;
-}
-
-.free-text span{
-    color:#00dfb0;
-    font-weight:700;
-}
-
-/* BENEFITS */
-.benefits{
-    background:#111d32;
-    border:1px solid rgba(0,220,180,.25);
-    border-radius:28px;
-    max-width:900px;
-    margin:0 auto;
-    padding:35px;
-}
-
-.section-title{
-    text-align:center;
-    font-size:22px;
-    font-weight:700;
-    margin-bottom:45px;
-}
-
-.benefit-card{
-    display:flex;
-    align-items:center;
-    gap:22px;
-    padding:24px;
-    margin-bottom:20px;
-    background:#0e1930;
-    border:1px solid #233149;
-    border-radius:22px;
-    transition:.3s;
-}
-
-.benefit-card:last-child{
-    margin-bottom:0;
-}
-
-.benefit-card:hover{
-    border-color:#00cfa9;
-    transform:translateY(-3px);
-}
-
-.benefit-icon{
-    min-width:62px;
-    width:62px;
-    height:62px;
-    border-radius:16px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#00d9b0;
-    background:rgba(0,220,180,.09);
-    border:1px solid rgba(0,220,180,.2);
-    font-size:29px;
-}
-
-.benefit-card:nth-of-type(3) .benefit-icon{
-    color:#00c9ed;
-    background:rgba(0,180,220,.1);
-}
-
-.benefit-card h3{
-    font-size:20px;
-    margin-bottom:5px;
-    font-weight:700;
-}
-
-.benefit-card p{
-    color:#9baec0;
-    font-size:17px;
-    line-height:1.65;
-}
-
-/* DISCLAIMER */
-.disclaimer{
-    max-width:900px;
-    margin:42px auto;
-    padding:30px;
-    border:1px solid #253149;
-    border-radius:23px;
-    background:#070b20;
-}
-
-.disclaimer h3{
-    color:#ffc928;
-    font-size:19px;
-    margin-bottom:20px;
-}
-
-.disclaimer p{
-    color:#9ba9bd;
-    font-size:17px;
-    line-height:1.85;
-    margin-bottom:15px;
-}
-
-.disclaimer strong{
-    color:#aab9cd;
-}
-
-/* FOOTER */
-.footer{
-    text-align:center;
-    padding:35px 15px;
-    border-top:1px solid #202c40;
-    color:#9caabe;
-    background:#101b30;
-    font-size:16px;
-    line-height:2;
-}
-
-.footer strong{
-    font-family:'Playfair Display',serif;
-    color:#b9c4d2;
-}
-
-.footer a{
-    color:#9caabe;
-    text-decoration:none;
-    margin:0 10px;
-}
-
-/* MOBILE RESPONSIVE */
-@media(max-width:600px){
-
-    .header{
-        padding:14px 17px;
+<div class="nifty-page">
+  <style>
+    .nifty-page {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f8fd;
+      color: #171725;
+      padding: 0 18px 35px;
+      text-align: center;
+      box-sizing: border-box;
+      width: 100%;
+      overflow: hidden;
     }
-
-    .brand img{
-        width:58px;
-        height:58px;
+    .nifty-page * { box-sizing: border-box; }
+    .nifty-page .profile {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid white;
+      background: #e8e9ee;
+      margin: -35px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 4px 15px #00000012;
     }
-
-    .brand-name{
-        font-size:17px;
+    .nifty-page h1 {
+      font-size: 32px;
+      margin: 10px 0 3px;
+      font-weight: 800;
+      letter-spacing: -1px;
     }
-
-    .trusted{
-        font-size:11px;
-        padding:10px 12px;
+    .nifty-page .tagline {
+      color: #0878ed;
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 22px;
     }
-
-    .hero{
-        padding:42px 20px 55px;
+    .nifty-page .stars {
+      color: #ff9700;
+      font-size: 34px;
+      letter-spacing: -2px;
+      line-height: 1.2;
     }
-
-    .hero-logo{
-        width:165px;
-        height:165px;
-        margin-bottom:30px;
+    .nifty-page .rating {
+      color: #777;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 5px 0 27px;
     }
-
-    .promise{
-        font-size:15px;
-        padding:10px 15px;
+    .nifty-page .telegram-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 94px;
+      padding: 20px 12px;
+      background: linear-gradient(110deg,#0865f5,#0750d9);
+      color: #fff !important;
+      text-decoration: none !important;
+      border-radius: 19px;
+      box-shadow: 0 8px 19px #0760ef35;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 25px;
     }
-
-    .hero h1{
-        font-size:28px;
-        line-height:1.48;
-        margin-bottom:25px;
+    .nifty-page .telegram-btn:hover {
+      background: #064bc9;
     }
-
-    .hero-description{
-        font-size:17px;
-        line-height:2;
+    .nifty-page .stats {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 12px;
+      margin-bottom: 25px;
     }
-
-    .join-button{
-        margin-top:65px;
-        padding:27px 10px;
-        border-radius:28px;
-        font-size:20px;
-        gap:13px;
+    .nifty-page .stat {
+      background: white;
+      border-radius: 22px;
+      padding: 18px 4px;
+      box-shadow: 0 5px 16px #00000008;
     }
-
-    .telegram-icon{
-        width:40px;
-        height:40px;
+    .nifty-page .stat strong {
+      display: block;
+      color: #0878ed;
+      font-size: 29px;
+      margin-bottom: 4px;
     }
-
-    .free-text{
-        font-size:16px;
+    .nifty-page .stat span {
+      font-size: 16px;
+      font-weight: 700;
     }
-
-    .benefits{
-        margin:0 28px;
-        padding:30px 20px;
-        border-radius:27px;
+    .nifty-page .main-heading {
+      font-size: 25px;
+      line-height: 1.5;
+      font-weight: 700;
+      margin: 20px 0 10px;
     }
-
-    .section-title{
-        font-size:20px;
-        margin-bottom:45px;
+    .nifty-page .blue { color: #0878ed; }
+    .nifty-page .subheading {
+      color: #777;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 12px 0 22px;
     }
-
-    .benefit-card{
-        padding:24px;
-        gap:15px;
-        border-radius:21px;
+    .nifty-page .limited {
+      background: #fff0d9;
+      color: #e65c00;
+      border-radius: 35px;
+      padding: 17px 8px;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 23px;
     }
-
-    .benefit-icon{
-        min-width:61px;
-        width:61px;
-        height:61px;
+    .nifty-page .feature {
+      background: #fff;
+      border-radius: 20px;
+      padding: 23px 17px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-size: 19px;
+      font-weight: 700;
+      box-shadow: 0 5px 15px #00000008;
     }
-
-    .benefit-card h3{
-        font-size:18px;
+    .nifty-page .feature-icon {
+      font-size: 31px;
+      flex-shrink: 0;
     }
-
-    .benefit-card p{
-        font-size:16px;
+    .nifty-page .bottom-btn { margin-top: 24px; }
+    .nifty-page .disclaimer {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 24px 0 38px;
     }
-
-    .disclaimer{
-        margin:42px 28px;
-        padding:28px;
+    .nifty-page .footer {
+      border-top: 2px solid #e5e5e9;
+      padding-top: 24px;
+      color: #888;
+      font-size: 17px;
+      font-weight: 700;
     }
-
-    .disclaimer h3{
-        font-size:17px;
+    .nifty-page .footer span { color: #0878ed; }
+    @media(max-width:380px) {
+      .nifty-page { padding-left: 12px; padding-right: 12px; }
+      .nifty-page h1 { font-size: 27px; }
+      .nifty-page .tagline { font-size: 16px; }
+      .nifty-page .stats { gap: 7px; }
+      .nifty-page .stat strong { font-size: 24px; }
+      .nifty-page .stat span { font-size: 13px; }
+      .nifty-page .telegram-btn { font-size: 19px; }
+      .nifty-page .feature { font-size: 16px; }
     }
+  </style>
 
-    .disclaimer p{
-        font-size:16px;
-    }
+  <div class="profile">📈</div>
 
-    .footer{
-        font-size:15px;
-    }
-}
-</style>
-</head>
+  <h1>KING OF NIFTY</h1>
+  <p class="tagline">🏆 India's No.1 Stock Market Channel</p>
 
-<body>
+  <div class="stars">★★★★★</div>
+  <div class="rating">4.9/5 (2340 Reviews)</div>
 
-<!-- HEADER -->
-<header class="header">
-<div class="header-inner">
+  <a class="telegram-btn"
+     href="https://t.me/+jDg97EyjxAk3OWNl"
+     target="_blank" rel="noopener">
+    Join Free Telegram Channel →
+  </a>
 
-<div class="brand">
-<img src="https://i.ibb.co/XZJDB0BZ/vikas-dr-image.jpg" alt="Stock Learners Logo">
-<div class="brand-name">KING OF NIFITY {DR. VIKAS LADDHA}</div>
+  <div class="stats">
+    <div class="stat">
+      <strong>50K+</strong>
+      <span>Members</span>
+    </div>
+    <div class="stat">
+      <strong>5+</strong>
+      <span>Years</span>
+    </div>
+    <div class="stat">
+      <strong>95%</strong>
+      <span>Accuracy</span>
+    </div>
+  </div>
+
+  <div class="main-heading">
+    Get <span class="blue">FREE Daily Calls</span><br>
+    for NIFTY, BANKNIFTY &amp; SENSEX
+  </div>
+
+  <p class="subheading">
+    Join thousands of traders getting daily market analysis
+  </p>
+
+  <div class="limited">
+    🔥 Limited FREE Access Available
+  </div>
+
+  <div class="feature">
+    <span class="feature-icon">📊</span>
+    <span>Daily Nifty &amp; BankNifty Levels</span>
+  </div>
+
+  <div class="feature">
+    <span class="feature-icon">🎓</span>
+    <span>Educational Market Analysis</span>
+  </div>
+
+  <div class="feature">
+    <span class="feature-icon">👥</span>
+    <span>50,000+ Subscribers Community</span>
+  </div>
+
+  <a class="telegram-btn bottom-btn"
+     href="https://t.me/+jDg97EyjxAk3OWNl"
+     target="_blank" rel="noopener">
+    Join Free Telegram Channel →
+  </a>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong><br>
+    This channel is for educational purposes only.
+    Trading involves market risk. Please consult your
+    financial advisor before making investment decisions.
+  </div>
+
+  <div class="footer">
+    🔥 Powered by <span>Ankul Ad Agency</span>
+  </div>
 </div>
-
-<div class="trusted">
-● TRUSTED COMMUNITY
-</div>
-
-</div>
-</header>
-
-<!-- HERO SECTION -->
-<section class="hero">
-
-<img class="hero-logo"
-src="https://i.ibb.co/XZJDB0BZ/vikas-dr-image.jpg"
-alt="Stock Learners">
-
-<div>
-<span class="promise">🛡 No False Promises, Only Real Learning</span>
-</div>
-
-<h1>
-Trading Me Consistent Profit Banana Chahte Hain?
-Phele Market Ki Asli Logic Samjhiye
-<span class="gradient-text">KING OF NIFITY {DR. VIKAS LADDHA}</span>
-Ke Sath!
-</h1>
-
-<p class="hero-description">
-Random tips aur blind trades ke chakkar me loss karna band karein.
-Proper risk management aur technical clarity ke sath market ko handle karna seekhein.
-</p>
-
-<!-- TELEGRAM JOIN BUTTON -->
-<a href="https://t.me/+jDg97EyjxAk3OWNl"
-class="join-button"
-target="_blank">
-
-<span class="telegram-icon">
-<svg viewBox="0 0 24 24">
-<path d="M9.04 15.47 8.7 20.2c.49 0 .7-.21.95-.46l2.28-2.18 4.73 3.46c.87.48 1.48.23 1.7-.81l3.09-14.5c.3-1.37-.5-1.9-1.34-1.55L1.62 11.12c-1.32.51-1.3 1.24-.23 1.57l4.73 1.47L17.1 7.1c.52-.34.99-.15.6.2z"/>
-</svg>
-</span>
-
-<span>JOIN TELEGRAM CHANNEL NOW</span>
-
-</a>
-
-<div class="free-text">
-<span>✓</span> 100% Free Community
-&nbsp; • &nbsp;
-<span>⚡</span> Instant Access
-</div>
-
-</section>
-
-<!-- BENEFITS SECTION -->
-<section class="benefits">
-
-<h2 class="section-title">
-AAPKO HUMARE SATH JUDNE PAR KYA FAYDA HOGA?
-</h2>
-
-<div class="benefit-card">
-<div class="benefit-icon">🎓</div>
-<div>
-<h3>Zero to Hero Concepts</h3>
-<p>Stock market ki complete ABCD bilkul simple aur clear bhasha me seekhein.</p>
-</div>
-</div>
-
-<div class="benefit-card">
-<div class="benefit-icon">📈</div>
-<div>
-<h3>Real Chart Breakdowns</h3>
-<p>Live market hours me chart movements aur important zones ki practical learning.</p>
-</div>
-</div>
-
-<div class="benefit-card">
-<div class="benefit-icon">👤</div>
-<div>
-<h3>Capital Safeguard Rules</h3>
-<p>Bina proper stop-loss ke trading na karne ki strict mental habit develop karein.</p>
-</div>
-</div>
-
-<div class="benefit-card">
-<div class="benefit-icon">💬</div>
-<div>
-<h3>Direct Guidance & Updates</h3>
-<p>Daily market observations aur valuable financial insights direct aap tak.</p>
-</div>
-</div>
-
-</section>
-
-<!-- SEBI DISCLAIMER -->
-<section class="disclaimer">
-
-<h3>⚠️ SEBI COMPLIANCE & RISK DISCLOSURE</h3>
-
-<p>
-Is Telegram channel par share kiya gaya saara content,
-images aur technical analysis sirf
-<strong>Educational & Information Purpose</strong>
-ke liye hai.
-</p>
-
-<p>
-Hum <strong>SEBI Registered Advisor/Analyst nahi hain.</strong>
-Hum koi paid advisory, stock tip, buy/sell call ya profit sharing commitment offer nahi karte.
-Financial markets me investment me risk hota hai.
-Apne financial decision se pehle certified advisor se consult karein.
-</p>
-Powered By Ankul Ad Agency
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-
-<p>
-© 2026 <strong>GAUTAM KUMAR JHA.</strong>
-All Rights Reserved.
-</p>
-
-<p>
-<a href="#">Privacy Policy</a>
-•
-<a href="#">Terms of Service</a>
-•
-<a href="#">Disclaimer</a>
-</p>
-
-</footer>
-
-</body>
-
-</html>
